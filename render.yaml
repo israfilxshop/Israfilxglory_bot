@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: israfilxglory-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    disk:
+      name: israfilxglory-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: FFG_BASE
+        value: https://ffglory.pro
+      - key: FFG_API_KEY
+        sync: false
+      - key: FFG_MASTER_KEY
+        sync: false
+      - key: DB_PATH
+        value: /var/data/israfilxglory.db
+      - key: SUPPORT_WA
+        sync: false
+      - key: YOUTUBE_URL
+        sync: false
+      - key: FACEBOOK_URL
+        sync: false

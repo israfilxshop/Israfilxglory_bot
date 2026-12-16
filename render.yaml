@@ -1,0 +1,20 @@
+# Render Blueprint (ফ্রি প্ল্যান): Dashboard > New > Blueprint দিয়ে রিপোজিটরি সিলেক্ট করলে সেটআপ হয়ে যাবে।
+services:
+  - type: web                 # ফ্রি প্ল্যানে Background Worker নেই, তাই Web Service
+    name: israfilxglory-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false           # ড্যাশবোর্ডে নিজে বসাবেন
+      - key: ADMIN_IDS
+        sync: false
+      - key: FFG_API_KEY
+        sync: false
+      - key: FFG_MASTER_KEY
+        sync: false
+      - key: BACKUP_HOURS
+        value: "3"
